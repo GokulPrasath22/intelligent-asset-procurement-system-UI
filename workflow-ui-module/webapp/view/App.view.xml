@@ -1,0 +1,176 @@
+<mvc:View controllerName="myuicasestudy.workflowuimodule.controller.App"
+    xmlns:html="http://www.w3.org/1999/xhtml"
+    xmlns:mvc="sap.ui.core.mvc" 
+    displayBlock="true"
+    xmlns="sap.m" 
+    xmlns:uxap="sap.uxap">
+<App id="App">
+    <Page
+        id="page">
+
+        <uxap:ObjectPageLayout
+            id="objectPageLayout"
+            binding="{casestudyModel>/request}"
+            showTitleInHeaderContent="true"
+            alwaysShowContentHeader="false"
+            preserveHeaderStateOnScroll="false"
+            enableLazyLoading="true">
+
+            <uxap:headerTitle>
+                <uxap:ObjectPageDynamicHeaderTitle>
+
+                    <uxap:heading>
+                        <ObjectIdentifier
+                            title="{casestudyModel>title}"
+                            text="{casestudyModel>description}" />
+                    </uxap:heading>
+
+                    <uxap:snappedHeading>
+                        <Title
+                            text="{casestudyModel>title}"
+                            level="H3" />
+                    </uxap:snappedHeading>
+
+                    <!-- <uxap:actions>
+                        <Button
+                            text="Submit for Approval"
+                            type="Emphasized"
+                            press="onTriggerWorkflow"
+                            visible="{= ${casestudyModel>status} === 'Draft' }" />
+
+                        <Button
+                            text="Reset"
+                            press="onResetToDraft"
+                            visible="{= ${casestudyModel>status} === 'Pending' }" />
+                    </uxap:actions> -->
+
+                </uxap:ObjectPageDynamicHeaderTitle>
+            </uxap:headerTitle>
+
+            <uxap:headerContent>
+                <HBox
+                    wrap="Wrap"
+                    width="100%"
+                    class="sapUiMediumMargin">
+
+                    <VBox class="sapUiMediumMarginEnd">
+                        <Label text="Status" />
+                        <ObjectStatus
+                            text="{casestudyModel>status}"
+                            state="{=
+                                ${casestudyModel>status} === 'Approved' ? 'Success' :
+                                ${casestudyModel>status} === 'Rejected' ? 'Error' :
+                                ${casestudyModel>status} === 'Draft' ? 'Information' :
+                                'Warning'
+                            }" />
+                    </VBox>
+
+                    <VBox class="sapUiMediumMarginEnd">
+                        <Label text="Total Value" />
+                        <ObjectNumber
+                            number="{casestudyModel>totalValue}"
+                            unit="USD"
+                            emphasized="true" />
+                    </VBox>
+
+                    <VBox class="sapUiMediumMarginEnd">
+                        <Label text="Risk Score" />
+                        <ObjectNumber
+                            number="{casestudyModel>riskScore}"
+                            state="{=
+                                ${casestudyModel>riskScore} > 70 ? 'Error' :
+                                ${casestudyModel>riskScore} > 40 ? 'Warning' :
+                                'Success'
+                            }" />
+                    </VBox>
+                </HBox>
+            </uxap:headerContent>
+
+            <uxap:sections>
+
+                <uxap:ObjectPageSection
+                    title="Request Details"
+                    titleUppercase="false">
+                    <uxap:subSections>
+                        <uxap:ObjectPageSubSection>
+                            <VBox class="sapUiMediumMargin">
+                                <Label text="Title" />
+                                <Text text="{casestudyModel>title}" />
+
+                                <Label text="Description" />
+                                <Text
+                                    text="{casestudyModel>description}"
+                                    wrapping="true" />
+
+                                <Label text="Total Value" />
+                                <ObjectNumber
+                                    number="{casestudyModel>totalValue}"
+                                    unit="USD" />
+
+                                <Label text="Risk Score" />
+                                <Text text="{casestudyModel>riskScore}" />
+                            </VBox>
+                        </uxap:ObjectPageSubSection>
+                    </uxap:subSections>
+                </uxap:ObjectPageSection>
+
+                <uxap:ObjectPageSection
+                    title="Supplier Information"
+                    titleUppercase="false">
+                    <uxap:subSections>
+                        <uxap:ObjectPageSubSection>
+                            <VBox class="sapUiMediumMargin" binding="{casestudyModel>/supplier}">
+                                <Label text="Supplier Name" />
+                                <ObjectIdentifier
+                                    title="{casestudyModel>name}" />
+
+                                <Label text="Contact Email" />
+                                <Link
+                                    text="{casestudyModel>contactEmail}"
+                                    href="{= 'mailto:' + ${casestudyModel>contactEmail} }" />
+                            </VBox>
+                        </uxap:ObjectPageSubSection>
+                    </uxap:subSections>
+                </uxap:ObjectPageSection>
+
+                <uxap:ObjectPageSection
+                    title="Items"
+                    titleUppercase="false">
+                    <uxap:subSections>
+                        <uxap:ObjectPageSubSection>
+                            <Table
+                                id="itemsTable"
+                                items="{casestudyModel>/items}">
+                                <columns>
+                                    <Column>
+                                        <Text text="Item Name" />
+                                    </Column>
+                                    <Column>
+                                        <Text text="Quantity" />
+                                    </Column>
+                                    <Column>
+                                        <Text text="Price" />
+                                    </Column>
+                                </columns>
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <Text text="{casestudyModel>itemName}" />
+                                            <Text text="{casestudyModel>quantity}" />
+                                            <ObjectNumber
+                                                number="{casestudyModel>price}"
+                                                unit="USD" />
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </uxap:ObjectPageSubSection>
+                    </uxap:subSections>
+                </uxap:ObjectPageSection>
+
+            </uxap:sections>
+        </uxap:ObjectPageLayout>
+
+    </Page>
+</App>
+</mvc:View>
